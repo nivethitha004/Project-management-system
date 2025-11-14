@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Project Management System</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: aqua;
+        margin: 0;
+        padding: 0;
+    }
+    h1 {
+        text-align: center;
+        color:black;
+    }
+    .container {
+        width: 90%;
+        max-width: 600px;
+        margin: 20px auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, textarea, button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 8px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+    }
+    button {
+        background-color: #4caf50;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #388e3c;
+    }
+    .project {
+        background: #f1f8e9;
+        padding: 10px;
+        border-left: 5px solid #4caf50;
+        margin-top: 10px;
+        border-radius: 5px;
+    }
+    .project h3 {
+        margin: 0;
+        color: #2e7d32;
+    }
+    .delete-btn {
+        background: #e53935;
+        margin-top: 8px;
+    }
+</style>
+</head>
+<body>
+    <h1>Project Management System</h1>
+    <div class="container">
+        <h3>Add New Project</h3>
+        <input type="text" id="projectName" placeholder="Enter project name">
+        <textarea id="projectDesc" placeholder="Enter project description"></textarea>
+        <button onclick="addProject()">Add Project</button>
+
+        <h3>Project List</h3>
+        <div id="projectList"></div>
+    </div>
+
+<script>
+    function addProject() {
+        let name = document.getElementById("projectName").value;
+        let desc = document.getElementById("projectDesc").value;
+        if (name === "" || desc === "") {
+            alert("Please fill all fields!");
+            return;
+        }
+
+        let projectDiv = document.createElement("div");
+        projectDiv.classList.add("project");
+
+        projectDiv.innerHTML = `
+            <h3>${name}</h3>
+            <p>${desc}</p>
+            <button class="delete-btn" onclick="this.parentElement.remove()">Delete</button>
+        `;
+
+        document.getElementById("projectList").appendChild(projectDiv);
+        document.getElementById("projectName").value = "";
+        document.getElementById("projectDesc").value = "";
+    }
+</script>
+</body>
+</html>
